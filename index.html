@@ -52,12 +52,18 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,245,239,.92);backdro
 .hero h1 i{color:var(--ink)}
 .hero p{font-size:clamp(17px,2.4vw,20px);color:var(--muted);margin:16px auto 0;max-width:560px}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
-.perk{background:#fff;border-radius:var(--radius);padding:18px 12px;font-weight:800;box-shadow:var(--shadow)}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.perk{background:#fff;border-radius:var(--radius);padding:18px 12px;font-weight:800;box-shadow:var(--shadow);
+  text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:transform .15s,box-shadow .15s,background .15s}
 .perk span{display:block;font-size:26px;margin-bottom:4px}
+.perk small{font-size:13px;color:var(--red);font-weight:800;margin-top:4px;opacity:.75}
+.perk:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--blush)}
+.perk:hover small{opacity:1}
+.perk:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
 /* sections */
-section{padding:48px 0}
+section{padding:48px 0;scroll-margin-top:60px}
 .title{text-align:center;margin-bottom:28px}
 .title h2{font-size:clamp(30px,5vw,44px);color:var(--red);line-height:1.1}
 .title p{color:var(--muted);margin-top:8px}
@@ -206,12 +212,14 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
       <a class="btn btn-red" href="#kataloq">Kataloqa bax</a>
       <a class="btn btn-ghost" href="#kiraye">Kirayə necə işləyir?</a>
     </div>
-    <div class="perks">
-      <div class="perk"><span>🧸</span>Qız və oğlan</div>
-      <div class="perk"><span>📸</span>Çəkiliş libasları</div>
-      <div class="perk"><span>🛍️</span>Satış • Kirayə</div>
-      <div class="perk"><span>🇺🇸</span>ABŞ-dan sifariş</div>
-    </div>
+    <nav class="perks" aria-label="Kateqoriyalar">
+      <a class="perk" href="#kataloq" data-go="qiz"><span>👧</span>Qız<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="oglan"><span>🤵</span>Oğlan<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="korpe"><span>👶</span>Körpə<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="kiraye"><span>📸</span>Çəkiliş üçün kirayə<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="abs"><span>🇺🇸</span>ABŞ-dan sifariş<small>Bax →</small></a>
+      <a class="perk" href="#olcu"><span>📏</span>Ölçü cədvəli<small>Bax →</small></a>
+    </nav>
   </div>
 
   <section id="kataloq">
@@ -521,6 +529,14 @@ $("pd-x").addEventListener("click", () => pd.close());
 pd.addEventListener("close", () => { document.body.style.overflow = ""; });
 pd.addEventListener("click", e => { if (e.target === pd) pd.close(); });   // arxa fona basanda bağlanır
 $("pd-size-link").addEventListener("click", () => pd.close());
+
+// Yuxarıdakı kateqoriya kartları: basanda kataloqda həmin bölmə açılır
+document.querySelectorAll(".perk[data-go]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const chip = document.querySelector('.chip[data-f="' + a.dataset.go + '"]');
+  if (chip) chip.click();
+  document.getElementById("kataloq").scrollIntoView({ behavior: "smooth" });
+}));
 
 // Filtr
 const chips = document.querySelectorAll(".chip");
