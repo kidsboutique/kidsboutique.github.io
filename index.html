@@ -112,7 +112,7 @@ section{padding:48px 0}
 footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:14px}
 
 /* floating whatsapp */
-.fab{position:fixed;right:16px;bottom:76px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .fab svg{width:30px;height:30px;fill:#fff}
 
 /* clickable card */
@@ -150,6 +150,9 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
 .pd-list li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
 .pd-info{background:var(--cream);border-radius:16px;padding:12px 16px;font-size:15px}
 .pd-info b{color:var(--ink)}
+.pd-ship{display:flex;flex-direction:column;gap:6px}
+.pd-ship b:empty{display:none}
+.usa-note{font-size:13px;font-weight:800;color:var(--gold)}
 .pd-hint{font-size:13px;color:var(--muted);text-align:center}
 .pd-size-link{font-size:13px;color:var(--muted)}
 
@@ -241,10 +244,10 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
       <div class="box" id="abs">
         <h3 class="serif">🇺🇸 ABŞ-dan sifariş</h3>
         <ol class="steps">
-          <li><div><b>Linki göndərin</b><span>Məhsulun linki və ya şəkli</span></div></li>
-          <li><div><b>Qiyməti hesablayırıq</b><span>Çatdırılma daxil yekun məbləğ</span></div></li>
-          <li><div><b>Sifarişi təsdiqləyin</b><span>Ödəniş şərtlərini yazışmada deyirik</span></div></li>
-          <li><div><b>Təhvil alın</b><span>Çatanda sizə xəbər veririk 📦</span></div></li>
+          <li><div><b>Saytdan seçin</b><span>“🇺🇸 ABŞ” nişanlı məhsula basın</span></div></li>
+          <li><div><b>Rəng və ölçünü qeyd edin</b><span>“WhatsApp-da sifariş et” düyməsi ilə bizə yazın</span></div></li>
+          <li><div><b>Sifarişi təsdiqləyin</b><span>Məhsul sizin üçün Amerikadan sifariş olunur</span></div></li>
+          <li><div><b>Çatdırılma</b><span class="js-delivery"></span></div></li>
         </ol>
       </div>
     </div>
@@ -273,7 +276,8 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
     <div class="wrap">
       <div class="contact">
         <h2 class="serif">Sifariş və rezervasiya</h2>
-        <p>📍 Tərtər • Bölgələrə çatdırılma razılaşma ilə</p>
+        <p>📍 Tərtər</p>
+        <p>🚚 <span class="js-delivery"></span></p>
         <div class="cta">
           <a class="btn btn-wa js-wa" data-msg="Salam! Sifariş/rezervasiya barədə məlumat almaq istəyirəm." href="#" target="_blank" rel="noopener noreferrer">WhatsApp-da yazın</a>
           <a class="btn btn-ghost js-ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -299,6 +303,8 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
       <div class="pd-sec" id="pd-mat-sec"><h4>Material</h4><div class="pd-info" id="pd-mat"></div></div>
       <div class="pd-sec" id="pd-det-sec"><h4>Xüsusiyyətlər</h4><ul class="pd-list" id="pd-det"></ul></div>
       <div class="pd-sec" id="pd-care-sec"><h4>Qulluq</h4><div class="pd-info" id="pd-care"></div></div>
+      <div class="pd-sec"><h4>Sifariş və çatdırılma</h4>
+        <div class="pd-info pd-ship"><b id="pd-origin"></b><span>🚚 <span class="js-delivery"></span></span></div></div>
       <div class="pd-buy">
         <a class="btn btn-wa" id="pd-wa" target="_blank" rel="noopener noreferrer">WhatsApp-da sifariş et</a>
         <p class="pd-hint" id="pd-hint">Rəng və ölçünü seçin — mesajda avtomatik yazılacaq</p>
@@ -319,7 +325,10 @@ const SETTINGS = {
   // WhatsApp nömrəsi: ölkə kodu ilə, + və boşluq olmadan. Məs: 994501234567
   whatsapp: "994777571100",
   // Instagram username (@ olmadan). Ad dəyişəndə bunu da yeniləyin (məs: "kidsboutique.az")
-  instagram: "terter_online"
+  instagram: "terter_online",
+  // Çatdırılma haqqında mətn. Müddət və qiymət bəlli olanda buranı dəyişin.
+  // Məs: "Amerikadan çatdırılma 14–21 gün. Tərtər daxili pulsuz."
+  delivery: "Çatdırılma müddəti və qiyməti sifariş zamanı dəqiqləşdirilir."
 };
 
 /* Məhsullar. Yeni məhsul əlavə etmək üçün bir sətri kopyalayıb dəyişin.
@@ -380,6 +389,8 @@ document.querySelectorAll(".js-ig").forEach(a => {
   a.href = "https://www.instagram.com/" + encodeURIComponent(SETTINGS.instagram.replace(/^@/, "")) + "/";
 });
 document.getElementById("yr").textContent = new Date().getFullYear();
+document.querySelectorAll(".js-delivery").forEach(e => { e.textContent = SETTINGS.delivery; });
+const isUSA = p => p.cats.includes("abs");
 
 // Məhsul kartlarını təhlükəsiz şəkildə (innerHTML olmadan) yaradırıq
 function el(tag, cls, text) {
@@ -402,6 +413,7 @@ PRODUCTS.forEach(p => {
 
   const body = el("div", "body");
   body.append(el("h3", "serif", p.name), el("p", "desc", p.desc));
+  if (isUSA(p)) body.append(el("div", "usa-note", "🇺🇸 Amerikadan sifarişlə"));
   const badges = el("div", "badges");
   p.cats.forEach(c => badges.append(el("span", "", LABELS[c])));
   body.append(badges);
@@ -419,7 +431,8 @@ PRODUCTS.forEach(p => {
   body.append(more);
 
   const btn = el("a", "btn btn-wa", "WhatsApp-da sifariş et");
-  btn.href = waLink("Salam! Saytda bu məhsulu gördüm: " + p.name + ". Ətraflı məlumat ala bilərəm?");
+  btn.href = waLink("Salam! Saytda bu məhsulu gördüm: " + p.name + "." +
+    (isUSA(p) ? " Amerikadan sifariş etmək istəyirəm." : " Ətraflı məlumat ala bilərəm?"));
   btn.target = "_blank"; btn.rel = "noopener noreferrer";
   body.append(btn);
 
@@ -442,7 +455,8 @@ function updateWa() {
   let msg = "Salam! Saytda bu məhsulu gördüm: " + cur.name + ".";
   if (selColor) msg += "\nRəng: " + selColor;
   if (selSize) msg += "\nÖlçü: " + selSize;
-  msg += "\nMövcuddurmu? Qiyməti nə qədərdir?";
+  msg += isUSA(cur) ? "\nAmerikadan sifariş etmək istəyirəm. Qiyməti və çatdırılma müddəti nə qədərdir?"
+                    : "\nMövcuddurmu? Qiyməti nə qədərdir?";
   $("pd-wa").href = waLink(msg);
 }
 
@@ -494,6 +508,7 @@ function openProduct(p) {
   show("pd-det-sec", (p.details || []).length);
   show("pd-care-sec", !!p.care); $("pd-care").textContent = p.care || "";
   show("pd-hint", colors.length || sizes.length);
+  $("pd-origin").textContent = isUSA(p) ? "🇺🇸 Bu məhsul sizin üçün Amerikadan sifariş olunur." : "";
 
   updateWa();
   document.body.style.overflow = "hidden";   // arxadakı səhifə sürüşməsin
