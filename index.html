@@ -132,7 +132,7 @@ footer{padding:28px 0 90px;text-align:center;color:var(--muted);font-size:14px}
 
 /* clickable card */
 .card .ph,.card h3{cursor:pointer}
-.card .ph::after{content:"Ətraflı bax";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.92);
+.card .ph::after{content:attr(data-more);position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.92);
   color:var(--ink);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .more{background:none;border:0;cursor:pointer;font:800 14px 'Nunito',sans-serif;color:var(--red);text-align:left;padding:0;text-decoration:underline;text-underline-offset:3px}
 
@@ -186,6 +186,12 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
   .pd-body h2{font-size:26px}
 }
 
+/* language switch */
+.nav-r{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;background:#fff;border-radius:999px;padding:3px;box-shadow:inset 0 0 0 2px var(--blush)}
+.lang button{border:0;background:none;cursor:pointer;font:900 13px 'Nunito',sans-serif;color:var(--muted);padding:7px 11px;border-radius:999px;letter-spacing:1px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
 @media (max-width:900px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .links{display:none}
@@ -209,81 +215,88 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
   <div class="wrap nav">
     <a class="brand" href="#"><img src="img/logo.png" alt="Kids Boutique logo"><span>KIDS BOUTIQUE</span></a>
     <nav class="links">
-      <a href="#kataloq">Kataloq</a><a href="#niye-biz">Niyə biz</a><a href="#kiraye">Kirayə</a><a href="#abs">ABŞ-dan sifariş</a><a href="#olcu">Ölçülər</a><a href="#elaqe">Əlaqə</a>
+      <a href="#kataloq" data-ru="Каталог">Kataloq</a><a href="#niye-biz" data-ru="Почему мы">Niyə biz</a><a href="#kiraye" data-ru="Прокат">Kirayə</a><a href="#abs" data-ru="Заказ из США">ABŞ-dan sifariş</a><a href="#olcu" data-ru="Размеры">Ölçülər</a><a href="#elaqe" data-ru="Контакты">Əlaqə</a>
     </nav>
-    <a class="btn btn-wa js-wa" data-msg="Salam! Kids Boutique saytından yazıram." href="#" target="_blank" rel="noopener noreferrer">
-      <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
-      Yazın
-    </a>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Dil / Язык">
+        <button type="button" data-lang="az" aria-pressed="true">AZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn-wa js-wa" data-msg="Salam! Kids Boutique saytından yazıram." data-msg-ru="Здравствуйте! Пишу с сайта Kids Boutique." href="#" target="_blank" rel="noopener noreferrer">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+        <span data-ru="Написать">Yazın</span>
+      </a>
+    </div>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
     <img class="logo" src="img/logo.png" alt="">
-    <h1 class="serif">Balaca libaslar,<br><i>böyük xatirələr</i></h1>
-    <p>Fotosessiya, bayram və gündəlik geyim üçün seçilmiş uşaq libasları. Alın, kirayəyə götürün və ya Amerikadan sifariş edin.</p>
+    <h1 class="serif" data-ru="Маленькие наряды —&lt;br&gt;&lt;i&gt;большие воспоминания&lt;/i&gt;">Balaca libaslar,<br><i>böyük xatirələr</i></h1>
+    <p data-ru="Детская одежда для фотосессий, праздников и на каждый день. Покупайте, берите напрокат или заказывайте из Америки.">Fotosessiya, bayram və gündəlik geyim üçün seçilmiş uşaq libasları. Alın, kirayəyə götürün və ya Amerikadan sifariş edin.</p>
     <div class="cta">
-      <a class="btn btn-red" href="#kataloq">Kataloqa bax</a>
-      <a class="btn btn-ghost" href="#kiraye">Kirayə necə işləyir?</a>
+      <a class="btn btn-red" href="#kataloq" data-ru="Смотреть каталог">Kataloqa bax</a>
+      <a class="btn btn-ghost" href="#kiraye" data-ru="Как работает прокат?">Kirayə necə işləyir?</a>
     </div>
     <nav class="perks" aria-label="Kateqoriyalar">
-      <a class="perk" href="#kataloq" data-go="qiz"><span>👧</span>Qız<small>Bax →</small></a>
-      <a class="perk" href="#kataloq" data-go="oglan"><span>🤵</span>Oğlan<small>Bax →</small></a>
-      <a class="perk" href="#kataloq" data-go="korpe"><span>👶</span>Körpə<small>Bax →</small></a>
-      <a class="perk" href="#kataloq" data-go="kiraye"><span>📸</span>Çəkiliş üçün kirayə<small>Bax →</small></a>
-      <a class="perk" href="#kataloq" data-go="abs"><span>🇺🇸</span>ABŞ-dan sifariş<small>Bax →</small></a>
-      <a class="perk" href="#olcu"><span>📏</span>Ölçü cədvəli<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="qiz" data-ru="&lt;span&gt;👧&lt;/span&gt;Девочки&lt;small&gt;Смотреть →&lt;/small&gt;"><span>👧</span>Qız<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="oglan" data-ru="&lt;span&gt;🤵&lt;/span&gt;Мальчики&lt;small&gt;Смотреть →&lt;/small&gt;"><span>🤵</span>Oğlan<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="korpe" data-ru="&lt;span&gt;👶&lt;/span&gt;Малыши&lt;small&gt;Смотреть →&lt;/small&gt;"><span>👶</span>Körpə<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="kiraye" data-ru="&lt;span&gt;📸&lt;/span&gt;Прокат для фотосессий&lt;small&gt;Смотреть →&lt;/small&gt;"><span>📸</span>Çəkiliş üçün kirayə<small>Bax →</small></a>
+      <a class="perk" href="#kataloq" data-go="abs" data-ru="&lt;span&gt;🇺🇸&lt;/span&gt;Заказ из США&lt;small&gt;Смотреть →&lt;/small&gt;"><span>🇺🇸</span>ABŞ-dan sifariş<small>Bax →</small></a>
+      <a class="perk" href="#olcu" data-ru="&lt;span&gt;📏&lt;/span&gt;Таблица размеров&lt;small&gt;Смотреть →&lt;/small&gt;"><span>📏</span>Ölçü cədvəli<small>Bax →</small></a>
     </nav>
   </div>
 
   <section id="kataloq">
     <div class="wrap">
-      <div class="title"><h2 class="serif">Kolleksiya</h2><p>Bəyəndiyinizi seçin, düyməyə basın — WhatsApp-da birbaşa bizə yazın</p></div>
+      <div class="title"><h2 class="serif" data-ru="Коллекция">Kolleksiya</h2><p data-ru="Выберите понравившееся и нажмите кнопку — напишите нам прямо в WhatsApp">Bəyəndiyinizi seçin, düyməyə basın — WhatsApp-da birbaşa bizə yazın</p></div>
       <div class="filters" role="group" aria-label="Kateqoriya">
-        <button class="chip" data-f="all" aria-pressed="true">Hamısı</button>
-        <button class="chip" data-f="qiz" aria-pressed="false">👧 Qız</button>
-        <button class="chip" data-f="oglan" aria-pressed="false">🤵 Oğlan</button>
-        <button class="chip" data-f="korpe" aria-pressed="false">👶 Körpə</button>
-        <button class="chip" data-f="kiraye" aria-pressed="false">📸 Kirayə</button>
-        <button class="chip" data-f="abs" aria-pressed="false">🇺🇸 ABŞ</button>
+        <button class="chip" data-f="all" aria-pressed="true" data-ru="Все">Hamısı</button>
+        <button class="chip" data-f="qiz" aria-pressed="false" data-ru="👧 Девочки">👧 Qız</button>
+        <button class="chip" data-f="oglan" aria-pressed="false" data-ru="🤵 Мальчики">🤵 Oğlan</button>
+        <button class="chip" data-f="korpe" aria-pressed="false" data-ru="👶 Малыши">👶 Körpə</button>
+        <button class="chip" data-f="kiraye" aria-pressed="false" data-ru="📸 Прокат">📸 Kirayə</button>
+        <button class="chip" data-f="abs" aria-pressed="false" data-ru="🇺🇸 США">🇺🇸 ABŞ</button>
       </div>
       <div class="grid" id="grid"></div>
-      <p class="empty" id="empty">Bu bölmədə hələ məhsul yoxdur — tezliklə əlavə olunacaq 🤍</p>
+      <p class="empty" id="empty" data-ru="В этом разделе пока нет товаров — скоро появятся 🤍">Bu bölmədə hələ məhsul yoxdur — tezliklə əlavə olunacaq 🤍</p>
     </div>
   </section>
 
   <section id="niye-biz">
     <div class="wrap">
-      <div class="title"><h2 class="serif">Niyə Kids Boutique?</h2><p>Valideynlərin bizi seçməsinin səbəbləri</p></div>
+      <div class="title"><h2 class="serif" data-ru="Почему Kids Boutique?">Niyə Kids Boutique?</h2><p data-ru="Почему родители выбирают нас">Valideynlərin bizi seçməsinin səbəbləri</p></div>
       <div class="why">
-        <div class="why-i"><span>💰</span><h3>Daha sərfəli qiymət</h3><p>Amerikadakı endirim və kampaniyalardan istifadə edirik — orijinal brendi daha sərfəli qiymətə alırsınız.</p></div>
-        <div class="why-i"><span>🇺🇸</span><h3>Orijinal Amerika brendləri</h3><p>GAP, Carter's kimi brendlərin orijinal məhsulları — saxta və ya “replika” yox.</p></div>
-        <div class="why-i"><span>🎯</span><h3>Sizin üçün sifariş</h3><p>Bəyəndiyiniz məhsulu, rəngi və ölçünü seçirsiniz — biz onu birbaşa Amerikadan gətiririk.</p></div>
-        <div class="why-i"><span>📸</span><h3>Çəkiliş üçün kirayə</h3><p>Bir fotosessiya üçün bahalı libas almağa ehtiyac yoxdur — kirayəyə götürün, qənaət edin.</p></div>
-        <div class="why-i"><span>📏</span><h3>Ölçü məsləhəti</h3><p>Uşağın yaşını və boyunu deyin — düzgün ölçünü birlikdə seçək, səhv sifariş olmasın.</p></div>
-        <div class="why-i"><span>💬</span><h3>Sürətli əlaqə</h3><p>Bütün suallarınıza WhatsApp-da cavab veririk — sifarişdən təhvilə qədər yanınızdayıq.</p></div>      </div>
+        <div class="why-i"><span>💰</span><h3 data-ru="Выгодные цены">Daha sərfəli qiymət</h3><p data-ru="Мы используем скидки и акции в Америке — вы получаете оригинальный бренд по более выгодной цене.">Amerikadakı endirim və kampaniyalardan istifadə edirik — orijinal brendi daha sərfəli qiymətə alırsınız.</p></div>
+        <div class="why-i"><span>🇺🇸</span><h3 data-ru="Оригинальные бренды из США">Orijinal Amerika brendləri</h3><p data-ru="Оригинальная продукция GAP, Carter's и других брендов — никаких подделок и «реплик».">GAP, Carter's kimi brendlərin orijinal məhsulları — saxta və ya “replika” yox.</p></div>
+        <div class="why-i"><span>🎯</span><h3 data-ru="Заказ специально для вас">Sizin üçün sifariş</h3><p data-ru="Вы выбираете товар, цвет и размер — мы привозим его напрямую из Америки.">Bəyəndiyiniz məhsulu, rəngi və ölçünü seçirsiniz — biz onu birbaşa Amerikadan gətiririk.</p></div>
+        <div class="why-i"><span>📸</span><h3 data-ru="Прокат для фотосессий">Çəkiliş üçün kirayə</h3><p data-ru="Не нужно покупать дорогой наряд ради одной фотосессии — возьмите напрокат и сэкономьте.">Bir fotosessiya üçün bahalı libas almağa ehtiyac yoxdur — kirayəyə götürün, qənaət edin.</p></div>
+        <div class="why-i"><span>📏</span><h3 data-ru="Помощь с размером">Ölçü məsləhəti</h3><p data-ru="Назовите возраст и рост ребёнка — подберём правильный размер вместе, без ошибок.">Uşağın yaşını və boyunu deyin — düzgün ölçünü birlikdə seçək, səhv sifariş olmasın.</p></div>
+        <div class="why-i"><span>💬</span><h3 data-ru="Быстрая связь">Sürətli əlaqə</h3><p data-ru="Отвечаем на все вопросы в WhatsApp — мы рядом от заказа до получения.">Bütün suallarınıza WhatsApp-da cavab veririk — sifarişdən təhvilə qədər yanınızdayıq.</p></div>
+      </div>
     </div>
   </section>
 
   <section id="kiraye">
     <div class="wrap two">
       <div class="box">
-        <h3 class="serif">📸 Çəkiliş üçün kirayə</h3>
+        <h3 class="serif" data-ru="📸 Прокат для фотосессий">📸 Çəkiliş üçün kirayə</h3>
         <ol class="steps">
-          <li><div><b>Libası seçin</b><span>Kataloqdan “Kirayə” nişanlı məhsul</span></div></li>
-          <li><div><b>Tarixi rezerv edin</b><span>Çəkiliş gününüzü əvvəlcədən bildirin</span></div></li>
-          <li><div><b>Çəkilişdə geyinin</b><span>Uşağınız kadrın ulduzu olsun ⭐</span></div></li>
-          <li><div><b>Geri qaytarın</b><span>Razılaşdırılmış vaxtda</span></div></li>
+          <li><div><b data-ru="Выберите наряд">Libası seçin</b><span data-ru="Товар с отметкой «Прокат» в каталоге">Kataloqdan “Kirayə” nişanlı məhsul</span></div></li>
+          <li><div><b data-ru="Забронируйте дату">Tarixi rezerv edin</b><span data-ru="Сообщите день съёмки заранее">Çəkiliş gününüzü əvvəlcədən bildirin</span></div></li>
+          <li><div><b data-ru="Наденьте на съёмку">Çəkilişdə geyinin</b><span data-ru="Пусть ваш ребёнок станет звездой кадра ⭐">Uşağınız kadrın ulduzu olsun ⭐</span></div></li>
+          <li><div><b data-ru="Верните наряд">Geri qaytarın</b><span data-ru="В согласованное время">Razılaşdırılmış vaxtda</span></div></li>
         </ol>
       </div>
       <div class="box" id="abs">
-        <h3 class="serif">🇺🇸 ABŞ-dan sifariş</h3>
+        <h3 class="serif" data-ru="🇺🇸 Заказ из США">🇺🇸 ABŞ-dan sifariş</h3>
         <ol class="steps">
-          <li><div><b>Saytdan seçin</b><span>“🇺🇸 ABŞ” nişanlı məhsula basın</span></div></li>
-          <li><div><b>Rəng və ölçünü qeyd edin</b><span>“WhatsApp-da sifariş et” düyməsi ilə bizə yazın</span></div></li>
-          <li><div><b>Sifarişi təsdiqləyin</b><span>Məhsul sizin üçün Amerikadan sifariş olunur</span></div></li>
-          <li><div><b>Çatdırılma</b><span class="js-delivery"></span></div></li>
+          <li><div><b data-ru="Выберите на сайте">Saytdan seçin</b><span data-ru="Нажмите на товар с отметкой «🇺🇸 США»">“🇺🇸 ABŞ” nişanlı məhsula basın</span></div></li>
+          <li><div><b data-ru="Укажите цвет и размер">Rəng və ölçünü qeyd edin</b><span data-ru="Напишите нам кнопкой «Заказать в WhatsApp»">“WhatsApp-da sifariş et” düyməsi ilə bizə yazın</span></div></li>
+          <li><div><b data-ru="Подтвердите заказ">Sifarişi təsdiqləyin</b><span data-ru="Мы закажем товар для вас в Америке">Məhsul sizin üçün Amerikadan sifariş olunur</span></div></li>
+          <li><div><b data-ru="Доставка">Çatdırılma</b><span class="js-delivery"></span></div></li>
         </ol>
       </div>
     </div>
@@ -291,31 +304,31 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
 
   <section id="olcu">
     <div class="wrap">
-      <div class="title"><h2 class="serif">Ölçü cədvəli</h2><p>ABŞ ölçüləri üzrə təxmini cədvəl</p></div>
+      <div class="title"><h2 class="serif" data-ru="Таблица размеров">Ölçü cədvəli</h2><p data-ru="Примерная таблица по американским размерам">ABŞ ölçüləri üzrə təxmini cədvəl</p></div>
       <div class="sizes">
         <table>
-          <thead><tr><th>Yaş / Ölçü</th><th>Boy (sm)</th></tr></thead>
+          <thead><tr><th data-ru="Возраст / Размер">Yaş / Ölçü</th><th data-ru="Рост (см)">Boy (sm)</th></tr></thead>
           <tbody>
-            <tr><td>0–3 ay</td><td>55–61</td></tr><tr><td>3–6 ay</td><td>61–67</td></tr>
-            <tr><td>6–9 ay</td><td>67–72</td></tr><tr><td>12 ay</td><td>72–76</td></tr>
-            <tr><td>18 ay</td><td>76–81</td></tr><tr><td>24 ay</td><td>81–86</td></tr>
-            <tr><td>3 yaş (3T)</td><td>91–97</td></tr><tr><td>4 yaş (4T)</td><td>97–104</td></tr>
-            <tr><td>5 yaş</td><td>104–110</td></tr>
+            <tr><td data-ru="0–3 мес.">0–3 ay</td><td>55–61</td></tr><tr><td data-ru="3–6 мес.">3–6 ay</td><td>61–67</td></tr>
+            <tr><td data-ru="6–9 мес.">6–9 ay</td><td>67–72</td></tr><tr><td data-ru="12 мес.">12 ay</td><td>72–76</td></tr>
+            <tr><td data-ru="18 мес.">18 ay</td><td>76–81</td></tr><tr><td data-ru="24 мес.">24 ay</td><td>81–86</td></tr>
+            <tr><td data-ru="3 года (3T)">3 yaş (3T)</td><td>91–97</td></tr><tr><td data-ru="4 года (4T)">4 yaş (4T)</td><td>97–104</td></tr>
+            <tr><td data-ru="5 лет">5 yaş</td><td>104–110</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Dəqiq ölçü üçün uşağın boyunu bizə yazın — düzgün ölçünü birlikdə seçək.</p>
+      <p class="note" data-ru="Для точного размера напишите нам рост ребёнка — подберём размер вместе.">Dəqiq ölçü üçün uşağın boyunu bizə yazın — düzgün ölçünü birlikdə seçək.</p>
     </div>
   </section>
 
   <section id="elaqe">
     <div class="wrap">
       <div class="contact">
-        <h2 class="serif">Sifariş və rezervasiya</h2>
-        <p>📍 Tərtər</p>
+        <h2 class="serif" data-ru="Заказ и бронирование">Sifariş və rezervasiya</h2>
+        <p data-ru="📍 Тертер">📍 Tərtər</p>
         <p>🚚 <span class="js-delivery"></span></p>
         <div class="cta">
-          <a class="btn btn-wa js-wa" data-msg="Salam! Sifariş/rezervasiya barədə məlumat almaq istəyirəm." href="#" target="_blank" rel="noopener noreferrer">WhatsApp-da yazın</a>
+          <a class="btn btn-wa js-wa" data-msg="Salam! Sifariş/rezervasiya barədə məlumat almaq istəyirəm." data-msg-ru="Здравствуйте! Хочу узнать о заказе/бронировании." data-ru="Написать в WhatsApp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp-da yazın</a>
           <a class="btn btn-ghost js-ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
@@ -333,25 +346,25 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
         <p class="pd-desc" id="pd-desc"></p>
       </div>
       <div class="pd-price" id="pd-price"></div>
-      <div class="pd-sec" id="pd-colors-sec"><h4>Rəng</h4><div class="opts" id="pd-colors"></div></div>
-      <div class="pd-sec" id="pd-sizes-sec"><h4>Ölçü</h4><div class="opts" id="pd-sizes"></div>
-        <a class="pd-size-link" href="#olcu" id="pd-size-link">📏 Ölçü cədvəlinə bax</a></div>
-      <div class="pd-sec" id="pd-mat-sec"><h4>Material</h4><div class="pd-info" id="pd-mat"></div></div>
-      <div class="pd-sec" id="pd-det-sec"><h4>Xüsusiyyətlər</h4><ul class="pd-list" id="pd-det"></ul></div>
-      <div class="pd-sec" id="pd-care-sec"><h4>Qulluq</h4><div class="pd-info" id="pd-care"></div></div>
-      <div class="pd-sec"><h4>Sifariş və çatdırılma</h4>
+      <div class="pd-sec" id="pd-colors-sec"><h4 data-ru="Цвет">Rəng</h4><div class="opts" id="pd-colors"></div></div>
+      <div class="pd-sec" id="pd-sizes-sec"><h4 data-ru="Размер">Ölçü</h4><div class="opts" id="pd-sizes"></div>
+        <a class="pd-size-link" href="#olcu" id="pd-size-link" data-ru="📏 Таблица размеров">📏 Ölçü cədvəlinə bax</a></div>
+      <div class="pd-sec" id="pd-mat-sec"><h4 data-ru="Материал">Material</h4><div class="pd-info" id="pd-mat"></div></div>
+      <div class="pd-sec" id="pd-det-sec"><h4 data-ru="Особенности">Xüsusiyyətlər</h4><ul class="pd-list" id="pd-det"></ul></div>
+      <div class="pd-sec" id="pd-care-sec"><h4 data-ru="Уход">Qulluq</h4><div class="pd-info" id="pd-care"></div></div>
+      <div class="pd-sec"><h4 data-ru="Заказ и доставка">Sifariş və çatdırılma</h4>
         <div class="pd-info pd-ship"><b id="pd-origin"></b><span>🚚 <span class="js-delivery"></span></span></div></div>
       <div class="pd-buy">
-        <a class="btn btn-wa" id="pd-wa" target="_blank" rel="noopener noreferrer">WhatsApp-da sifariş et</a>
-        <p class="pd-hint" id="pd-hint">Rəng və ölçünü seçin — mesajda avtomatik yazılacaq</p>
+        <a class="btn btn-wa" id="pd-wa" target="_blank" rel="noopener noreferrer" data-ru="Заказать в WhatsApp">WhatsApp-da sifariş et</a>
+        <p class="pd-hint" id="pd-hint" data-ru="Выберите цвет и размер — они автоматически появятся в сообщении">Rəng və ölçünü seçin — mesajda avtomatik yazılacaq</p>
       </div>
     </div>
   </div>
 </dialog>
 
-<footer>© <span id="yr"></span> Kids Boutique · Uşaq geyimləri · USA Fashion 🇺🇸</footer>
+<footer><span>© <span id="yr"></span> Kids Boutique · </span><span data-ru="Детская одежда">Uşaq geyimləri</span><span> · USA Fashion 🇺🇸</span></footer>
 
-<a class="fab js-wa" data-msg="Salam! Kids Boutique saytından yazıram." href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp-da yazın">
+<a class="fab js-wa" data-msg="Salam! Kids Boutique saytından yazıram." data-msg-ru="Здравствуйте! Пишу с сайта Kids Boutique." href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
 </a>
 
@@ -362,21 +375,14 @@ const SETTINGS = {
   whatsapp: "994777571100",
   // Instagram username (@ olmadan). Ad dəyişəndə bunu da yeniləyin (məs: "kidsboutique.az")
   instagram: "terter_online",
-  // Çatdırılma haqqında mətn. Müddət və qiymət bəlli olanda buranı dəyişin.
-  // Məs: "Amerikadan çatdırılma 14–21 gün. Tərtər daxili pulsuz."
-  delivery: "Çatdırılma müddəti və qiyməti sifariş zamanı dəqiqləşdirilir."
+  // Çatdırılma haqqında mətn (AZ və RU). Müddət və qiymət bəlli olanda dəyişin.
+  delivery:    "Çatdırılma müddəti və qiyməti sifariş zamanı dəqiqləşdirilir.",
+  delivery_ru: "Срок и стоимость доставки уточняются при заказе."
 };
 
-/* Məhsullar. Yeni məhsul əlavə etmək üçün bir sətri kopyalayıb dəyişin.
-   cats: qiz, oglan, korpe, kiraye, abs
-   price / rent: qiymət (AZN). Boş qoysanız "Qiymət: yazın" görünür.        */
-/* Hər məhsulun ətraflı məlumatı (şəklə basanda açılan pəncərədə görünür):
-   colors:   rənglər — [ ["Ad", "#rəngkodu"], ... ]
-   sizes:    ölçülər — ["1 yaş", "2 yaş", ...]
-   material: parça
-   details:  əlavə qeydlər (siyahı)
-   care:     yuma/qulluq
-   ⚠️ Ölçü və material NÜMUNƏ kimi yazılıb — öz məhsulunuza görə düzəldin. */
+/* Məhsullar. Yeni məhsul üçün bir bloku kopyalayıb dəyişin.
+   cats: qiz, oglan, korpe, kiraye, abs  ·  price / rent: AZN (boş = "WhatsApp-da")
+   ru: rusca tərcümə (name, desc, colors, material, details, care)            */
 const PRODUCTS = [
   { name:"Unicorn naxışlı jogger şalvar", desc:"Orijinal babyGap — yumşaq flis, rahat biçim",
     imgs:["img/gap-jog-1.jpg","img/gap-jog-2.jpg","img/gap-jog-3.jpg"],
@@ -385,7 +391,11 @@ const PRODUCTS = [
     sizes:["0–3 ay","3–6 ay","6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş","6 yaş"],
     material:"77% pambıq, 23% təkrar emal polyester (yumşaq flis)",
     details:["Beli rezinli — asan geyinilir","2–5 yaş ölçülərində bağcıq işləkdir","Ombada GAP loqosu","Paçaları rezinli","Eyni naxışlı zip hoodie ilə dəst kimi geyinilir"],
-    care:"Maşında yuyula bilər" },
+    care:"Maşında yuyula bilər",
+    ru:{ name:"Джоггеры с единорогами", desc:"Оригинальный babyGap — мягкий флис, свободный крой",
+      colors:["Кремовый, с единорогами"], material:"77% хлопок, 23% переработанный полиэстер (мягкий флис)",
+      details:["Пояс на резинке — легко надевать","Шнурок на поясе работает в размерах 2–5 лет","Логотип GAP на бедре","Манжеты на резинке","Комплект с толстовкой на молнии с тем же принтом"],
+      care:"Машинная стирка" } },
   { name:"Unicorn naxışlı zip hoodie", desc:"Orijinal babyGap — kapüşonlu, fermuarlı",
     imgs:["img/gap-hood-1.jpg","img/gap-hood-2.jpg","img/gap-hood-3.jpg"],
     tag:"🇺🇸 GAP", gold:true, cats:["qiz","abs"], price:"", rent:null,
@@ -393,7 +403,11 @@ const PRODUCTS = [
     sizes:["3–6 ay","6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş","6 yaş"],
     material:"77% pambıq, 23% təkrar emal polyester (yumşaq flis)",
     details:["Kapüşonlu, önü fermuarlı","Önündə tikmə GAP loqosu","Qol və ətək hissəsi rezinli","Düz, rahat biçim — ombadan aşağı","Eyni naxışlı jogger şalvar ilə dəst kimi geyinilir"],
-    care:"Maşında yuyula bilər" },
+    care:"Maşında yuyula bilər",
+    ru:{ name:"Толстовка на молнии с единорогами", desc:"Оригинальный babyGap — с капюшоном, на молнии",
+      colors:["Кремовый, с единорогами"], material:"77% хлопок, 23% переработанный полиэстер (мягкий флис)",
+      details:["С капюшоном, застёжка-молния","Вышитый логотип GAP спереди","Манжеты и низ на резинке","Прямой свободный крой — ниже бёдер","Комплект с джоггерами с тем же принтом"],
+      care:"Машинная стирка" } },
   { name:"GAP NYC sweatshirt don", desc:"Orijinal babyGap — üstü sweatshirt, ətəyi çiçəkli",
     imgs:["img/gap-dress-1.jpg","img/gap-dress-2.jpg","img/gap-dress-3.jpg"],
     tag:"🇺🇸 GAP", gold:true, cats:["qiz","abs"], price:"", rent:null,
@@ -401,7 +415,11 @@ const PRODUCTS = [
     sizes:["6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş"],
     material:"79% pambıq, 21% polyester",
     details:["Üstü yumşaq flis sweatshirt, ətəyi hamar twill parça","Önündə “GAP NYC” ayıcıq qrafikası","Beli rezinli və büzməli","A-siluet ətək, çiçək naxışlı"],
-    care:"Maşında yuyula bilər" },
+    care:"Maşında yuyula bilər",
+    ru:{ name:"Платье-свитшот GAP NYC", desc:"Оригинальный babyGap — верх-свитшот, юбка в цветочек",
+      colors:["Красный / синий в цветочек"], material:"79% хлопок, 21% полиэстер",
+      details:["Верх — мягкий флисовый свитшот, юбка — гладкий твил","Спереди принт «GAP NYC» с мишкой","Пояс на резинке со сборкой","Юбка А-силуэта с цветочным принтом"],
+      care:"Машинная стирка" } },
   { name:"Disney Princess 2 hissəli dəst", desc:"Orijinal babyGap × Disney — sweatshirt və tayt",
     imgs:["img/gap-set-1.jpg","img/gap-set-2.jpg","img/gap-set-3.jpg"],
     tag:"🇺🇸 GAP", gold:true, cats:["qiz","abs"], price:"", rent:null,
@@ -409,128 +427,210 @@ const PRODUCTS = [
     sizes:["6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş","6 yaş"],
     material:"79% pambıq, 21% polyester",
     details:["Dəstə daxildir: sweatshirt və tayt şalvar","Önündə Disney Princess qrafikası","Sweatshirtin ətəyi büzməli (ruffle)","Şalvarın beli rezinli, ayağında ürək naxışı"],
-    care:"Maşında yuyula bilər" },
+    care:"Maşında yuyula bilər",
+    ru:{ name:"Комплект Disney Princess из 2 предметов", desc:"Оригинальный babyGap × Disney — свитшот и леггинсы",
+      colors:["Лавандовый"], material:"79% хлопок, 21% полиэстер",
+      details:["В комплекте: свитшот и леггинсы","Принт Disney Princess спереди","Низ свитшота с воланом","Леггинсы на резинке, сердечки на штанине"],
+      care:"Машинная стирка" } },
   { name:"Məxmər Yeni il donu", desc:"Papaq və krujevalı önlüklə — çəkilişin ulduzu", img:"img/mexmer-don.jpg",
     tag:"🎄 Yeni il", cats:["qiz","kiraye"], price:"", rent:"",
     colors:[["Tünd qırmızı","#8E1F2B"]], sizes:["1 yaş","2 yaş","3 yaş","4 yaş"],
     material:"Məxmər, astarlı; ətəyin altında tül",
     details:["Dəstə daxildir: don, papaq, önlük","Önlükdə şəkərqamışı tikmə, krujeva kənar","Arxadan bağlanır"],
-    care:"30°C-də əl ilə yuyun, sıxmayın, astar tərəfdən ütüləyin" },
+    care:"30°C-də əl ilə yuyun, sıxmayın, astar tərəfdən ütüləyin",
+    ru:{ name:"Бархатное новогоднее платье", desc:"С шапочкой и кружевным фартуком — звезда фотосессии",
+      colors:["Тёмно-красный"], material:"Бархат, на подкладке; под юбкой фатин",
+      details:["В комплекте: платье, шапочка, фартук","На фартуке вышивка-леденец, кружевной край","Застёжка сзади"],
+      care:"Ручная стирка при 30°C, не отжимать, гладить с изнанки" } },
   { name:"Körpənin ilk Yeni ili", desc:"“Baby's First Christmas” məxmər kombinezon + papaq", img:"img/korpe-kombinezon.jpg",
     tag:"👶 Körpə", cats:["korpe","kiraye"], price:"", rent:"",
     colors:[["Qırmızı","#C21F2C"]], sizes:["0–3 ay","3–6 ay","6–9 ay","9–12 ay"],
     material:"Yumşaq məxmər",
     details:["Dəstə daxildir: kombinezon və Şaxta baba papağı","Şaxta baba aplikasiyası","Çiyin və ayaq düymələri — asan geyindirilir"],
-    care:"30°C-də zərif rejimdə yuyun" },
+    care:"30°C-də zərif rejimdə yuyun",
+    ru:{ name:"Первый Новый год малыша", desc:"Бархатный комбинезон «Baby's First Christmas» + шапка",
+      colors:["Красный"], material:"Мягкий бархат",
+      details:["В комплекте: комбинезон и шапка Деда Мороза","Аппликация Деда Мороза","Кнопки на плече и ножках — легко надевать"],
+      care:"Деликатная стирка при 30°C" } },
   { name:"4 hissəli bayram kostyumu", desc:"Pencək, şalvar, jilet, köynək və papyon", img:"img/oglan-kostyum.jpg",
     tag:"🤵 Oğlan", cats:["oglan","kiraye"], price:"", rent:"",
     colors:[["Qırmızı","#C8202E"]], sizes:["2 yaş","3 yaş","4 yaş","5 yaş","6 yaş"],
     material:"Pencək və şalvar: polyester qarışığı; köynək: pambıq qarışığı",
     details:["Dəstə daxildir: pencək, şalvar, jilet, köynək, papyon","Pencəkdə dekorativ cib dəsmalı","Şalvarın beli rezinlidir"],
-    care:"30°C-də yuyun, orta temperaturda ütüləyin" },
+    care:"30°C-də yuyun, orta temperaturda ütüləyin",
+    ru:{ name:"Праздничный костюм из 4 предметов", desc:"Пиджак, брюки, жилет, рубашка и бабочка",
+      colors:["Красный"], material:"Пиджак и брюки: смесовый полиэстер; рубашка: смесовый хлопок",
+      details:["В комплекте: пиджак, брюки, жилет, рубашка, бабочка","Декоративный платок в кармане пиджака","Брюки на резинке"],
+      care:"Стирка при 30°C, глажка при средней температуре" } },
   { name:"“Qırmızıpapaq” donu", desc:"Nağıl mövzulu fotosessiyalar üçün ideal", img:"img/qirmizipapaq-don.jpg",
     tag:"📸 Çəkiliş", cats:["qiz","kiraye"], price:"", rent:"",
     colors:[["Qırmızı / ağ","#B3202B"]], sizes:["1 yaş","2 yaş","3 yaş"],
     material:"Pambıq qarışığı; qollarda krujeva",
     details:["Dəstə daxildir: don və papaq (başlıq)","Puf qollar, lentdən bantlar","Ətəkdə ağ xallar"],
-    care:"30°C-də əl ilə yuyun" },
+    care:"30°C-də əl ilə yuyun",
+    ru:{ name:"Платье «Красная Шапочка»", desc:"Идеально для сказочных фотосессий",
+      colors:["Красный / белый"], material:"Смесовый хлопок; кружево на рукавах",
+      details:["В комплекте: платье и капюшон","Пышные рукава, банты из ленты","Белый горошек на юбке"],
+      care:"Ручная стирка при 30°C" } },
   { name:"Yeni il pijaması", desc:"Zəncəfilli peçenye naxışlı, yumşaq parça", img:"img/yeni-il-pijama.jpg",
     tag:"🇺🇸 ABŞ", gold:true, cats:["qiz","abs"], price:"", rent:null,
     colors:[["Çəhrayı","#E58BA0"]], sizes:["2T","3T","4T","5T"],
     material:"Yumşaq flis (polyester)",
     details:["Düyməli köynək və şalvar","Zəncəfilli peçenye və konfet naxışı","ABŞ-dan sifarişlə gətirilir"],
-    care:"Soyuq suda yuyun, aşağı temperaturda qurudun" },
+    care:"Soyuq suda yuyun, aşağı temperaturda qurudun",
+    ru:{ name:"Новогодняя пижама", desc:"С принтом имбирного печенья, мягкая ткань",
+      colors:["Розовый"], material:"Мягкий флис (полиэстер)",
+      details:["Рубашка на пуговицах и брюки","Принт имбирного печенья и конфет","Под заказ из США"],
+      care:"Стирка в холодной воде, сушка при низкой температуре" } },
   { name:"5-li bodi dəsti", desc:"Pambıq, yumşaq və rahat — hər gün üçün", img:"img/bodi-desti.jpg",
     tag:"🇺🇸 ABŞ", gold:true, cats:["korpe","abs"], price:"", rent:null,
     colors:[["Çəhrayı","#F0B3B8"],["Krem","#F3E6D3"],["Çiçəkli","#E8C9B8"]], sizes:["Yeni doğulan","3 ay","6 ay","9 ay","12 ay"],
     material:"100% pambıq",
     details:["Dəstdə 5 bodi","Qısa qol, aşağıdan düyməli","ABŞ-dan sifarişlə gətirilir"],
-    care:"Maşında 30°C-də yuyun" }
+    care:"Maşında 30°C-də yuyun",
+    ru:{ name:"Набор из 5 боди", desc:"Хлопок, мягкие и удобные — на каждый день",
+      colors:["Розовый","Кремовый","В цветочек"], material:"100% хлопок",
+      details:["5 боди в наборе","Короткий рукав, кнопки снизу","Под заказ из США"],
+      care:"Машинная стирка при 30°C" } }
 ];
 /* ======================================================================= */
 
+/* ---------- Tərcümələr (sayt daxili mətnlər) ---------- */
+const T = {
+  az: {
+    title: "Kids Boutique — Uşaq geyimləri | Satış • Kirayə • ABŞ-dan sifariş",
+    sale: "Satış: ", ask: "Qiymət: WhatsApp-da", rentP: "Kirayə: ", rentOk: "Kirayə mümkündür",
+    more: "Rəng, ölçü və material →", order: "WhatsApp-da sifariş et", usaNote: "🇺🇸 Amerikadan sifarişlə",
+    hello: "Salam! Saytda bu məhsulu gördüm: ", wUsa: " Amerikadan sifariş etmək istəyirəm.", wInfo: " Ətraflı məlumat ala bilərəm?",
+    color: "Rəng: ", size: "Ölçü: ",
+    wUsa2: "Amerikadan sifariş etmək istəyirəm. Qiyməti və çatdırılma müddəti nə qədərdir?", wAvail: "Mövcuddurmu? Qiyməti nə qədərdir?",
+    pdAsk: "Qiymət: WhatsApp-da soruşun", pdRent: "Çəkiliş üçün kirayə: ", pdRentOk: "📸 Çəkiliş üçün kirayə mümkündür",
+    origin: "🇺🇸 Bu məhsul sizin üçün Amerikadan sifariş olunur.", photo: "Şəkil ", close: "Bağla",
+    labels: { qiz:"Qız", oglan:"Oğlan", korpe:"Körpə", kiraye:"Kirayə", abs:"ABŞ sifarişi" }
+  },
+  ru: {
+    title: "Kids Boutique — Детская одежда | Продажа • Прокат • Заказ из США",
+    sale: "Цена: ", ask: "Цена: в WhatsApp", rentP: "Прокат: ", rentOk: "Доступен прокат",
+    more: "Цвет, размер и материал →", order: "Заказать в WhatsApp", usaNote: "🇺🇸 Под заказ из США",
+    hello: "Здравствуйте! Меня интересует товар с сайта: ", wUsa: " Хочу заказать из Америки.", wInfo: " Можно узнать подробнее?",
+    color: "Цвет: ", size: "Размер: ",
+    wUsa2: "Хочу заказать из Америки. Какая цена и срок доставки?", wAvail: "Есть в наличии? Какая цена?",
+    pdAsk: "Цена: уточняйте в WhatsApp", pdRent: "Прокат для фотосессии: ", pdRentOk: "📸 Доступен прокат для фотосессии",
+    origin: "🇺🇸 Этот товар заказывается для вас из Америки.", photo: "Фото ", close: "Закрыть",
+    labels: { qiz:"Девочки", oglan:"Мальчики", korpe:"Малыши", kiraye:"Прокат", abs:"Заказ из США" }
+  }
+};
+const TAG_RU = { "🎄 Yeni il":"🎄 Новый год", "👶 Körpə":"👶 Малыши", "🤵 Oğlan":"🤵 Мальчики", "📸 Çəkiliş":"📸 Фотосессия", "🇺🇸 ABŞ":"🇺🇸 США" };
+
+let LANG = "az";
+const t = k => T[LANG][k];
+const L = (p, k) => (LANG === "ru" && p.ru && p.ru[k] != null) ? p.ru[k] : p[k];
+const tag = p => LANG === "ru" ? (TAG_RU[p.tag] || p.tag) : p.tag;
+const colorsOf = p => (p.colors || []).map((c, i) => [LANG === "ru" && p.ru && p.ru.colors && p.ru.colors[i] || c[0], c[1]]);
+function sizeRu(s) {
+  if (LANG !== "ru") return s;
+  if (s === "Yeni doğulan") return "Новорождённый";
+  s = s.replace(/(\d+(?:–\d+)?) ay/, "$1 мес.");
+  return s.replace(/(\d+) yaş/, (m, n) => { n = +n; return n + (n === 1 ? " год" : n < 5 ? " года" : " лет"); });
+}
+const sizesOf = p => (p.sizes || []).map(sizeRu);
+
 const waNumber = String(SETTINGS.whatsapp).replace(/\D/g, "");
 const waLink = msg => "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(msg);
-
-document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink(a.dataset.msg || "Salam!"); });
-document.querySelectorAll(".js-ig").forEach(a => {
-  a.href = "https://www.instagram.com/" + encodeURIComponent(SETTINGS.instagram.replace(/^@/, "")) + "/";
-});
-document.getElementById("yr").textContent = new Date().getFullYear();
-document.querySelectorAll(".js-delivery").forEach(e => { e.textContent = SETTINGS.delivery; });
 const isUSA = p => p.cats.includes("abs");
+const $ = id => document.getElementById(id);
 
-// Məhsul kartlarını təhlükəsiz şəkildə (innerHTML olmadan) yaradırıq
-function el(tag, cls, text) {
+function el(tag, cls, text) {           // elementləri təhlükəsiz yaradırıq (innerHTML olmadan)
   const n = document.createElement(tag);
   if (cls) n.className = cls;
   if (text != null) n.textContent = text;
   return n;
 }
-const LABELS = { qiz:"Qız", oglan:"Oğlan", korpe:"Körpə", kiraye:"Kirayə", abs:"ABŞ sifarişi" };
-const grid = document.getElementById("grid");
 
-PRODUCTS.forEach(p => {
-  const card = el("article", "card");
-  card.dataset.cats = p.cats.join(" ");
-
-  const ph = el("div", "ph");
-  const img = el("img", p.contain ? "contain" : "");
-  img.src = p.imgs ? p.imgs[0] : p.img; img.alt = p.name; img.loading = "lazy";
-  ph.append(img, el("span", "tag" + (p.gold ? " gold" : ""), p.tag));
-
-  const body = el("div", "body");
-  body.append(el("h3", "serif", p.name), el("p", "desc", p.desc));
-  if (isUSA(p)) body.append(el("div", "usa-note", "🇺🇸 Amerikadan sifarişlə"));
-  const badges = el("div", "badges");
-  p.cats.forEach(c => badges.append(el("span", "", LABELS[c])));
-  body.append(badges);
-
-  const price = el("div", "price");
-  if (p.price) { price.textContent = "Satış: " + p.price + " AZN"; }
-  else { price.textContent = "Qiymət: WhatsApp-da"; }
-  if (p.rent !== null && p.rent !== undefined) {
-    price.append(el("small", "", p.rent ? "Kirayə: " + p.rent + " AZN" : "Kirayə mümkündür"));
-  }
-  body.append(price);
-
-  const more = el("button", "more", "Rəng, ölçü və material →");
-  more.type = "button";
-  body.append(more);
-
-  const btn = el("a", "btn btn-wa", "WhatsApp-da sifariş et");
-  btn.href = waLink("Salam! Saytda bu məhsulu gördüm: " + p.name + "." +
-    (isUSA(p) ? " Amerikadan sifariş etmək istəyirəm." : " Ətraflı məlumat ala bilərəm?"));
-  btn.target = "_blank"; btn.rel = "noopener noreferrer";
-  body.append(btn);
-
-  card.append(ph, body);
-  grid.append(card);
-
-  const open = () => openProduct(p);
-  ph.addEventListener("click", open);
-  body.querySelector("h3").addEventListener("click", open);
-  more.addEventListener("click", open);
+document.querySelectorAll(".js-ig").forEach(a => {
+  a.href = "https://www.instagram.com/" + encodeURIComponent(SETTINGS.instagram.replace(/^@/, "")) + "/";
 });
 
+/* ---------- Kataloq ---------- */
+const grid = $("grid");
+function renderGrid() {
+  grid.replaceChildren();
+  PRODUCTS.forEach(p => {
+    const name = L(p, "name");
+    const card = el("article", "card");
+    card.dataset.cats = p.cats.join(" ");
+    const ph = el("div", "ph");
+    ph.dataset.more = LANG === "ru" ? "Подробнее" : "Ətraflı bax";
+    const img = el("img", p.contain ? "contain" : "");
+    img.src = p.imgs ? p.imgs[0] : p.img; img.alt = name; img.loading = "lazy";
+    ph.append(img, el("span", "tag" + (p.gold ? " gold" : ""), tag(p)));
+
+    const body = el("div", "body");
+    body.append(el("h3", "serif", name), el("p", "desc", L(p, "desc")));
+    if (isUSA(p)) body.append(el("div", "usa-note", t("usaNote")));
+    const badges = el("div", "badges");
+    p.cats.forEach(c => badges.append(el("span", "", t("labels")[c])));
+    body.append(badges);
+
+    const price = el("div", "price", p.price ? t("sale") + p.price + " AZN" : t("ask"));
+    if (p.rent !== null && p.rent !== undefined)
+      price.append(el("small", "", p.rent ? t("rentP") + p.rent + " AZN" : t("rentOk")));
+    body.append(price);
+
+    const more = el("button", "more", t("more")); more.type = "button";
+    const btn = el("a", "btn btn-wa", t("order"));
+    btn.href = waLink(t("hello") + name + "." + (isUSA(p) ? t("wUsa") : t("wInfo")));
+    btn.target = "_blank"; btn.rel = "noopener noreferrer";
+    body.append(more, btn);
+
+    card.append(ph, body);
+    grid.append(card);
+    const open = () => openProduct(p);
+    ph.addEventListener("click", open);
+    body.querySelector("h3").addEventListener("click", open);
+    more.addEventListener("click", open);
+  });
+  applyFilter();
+}
+
+/* ---------- Filtr ---------- */
+const chips = document.querySelectorAll(".chip");
+let filter = "all";
+function applyFilter() {
+  let shown = 0;
+  grid.querySelectorAll(".card").forEach(c => {
+    const ok = filter === "all" || c.dataset.cats.split(" ").includes(filter);
+    c.style.display = ok ? "" : "none"; if (ok) shown++;
+  });
+  $("empty").style.display = shown ? "none" : "block";
+}
+chips.forEach(ch => ch.addEventListener("click", () => {
+  chips.forEach(c => c.setAttribute("aria-pressed", c === ch ? "true" : "false"));
+  filter = ch.dataset.f; applyFilter();
+}));
+document.querySelectorAll(".perk[data-go]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const chip = document.querySelector('.chip[data-f="' + a.dataset.go + '"]');
+  if (chip) chip.click();
+  $("kataloq").scrollIntoView({ behavior: "smooth" });
+}));
+
 /* ---------- Məhsul pəncərəsi ---------- */
-const pd = document.getElementById("pd");
-const $ = id => document.getElementById(id);
+const pd = $("pd");
 let cur = null, selColor = null, selSize = null;
 
 function updateWa() {
   if (!cur) return;
-  let msg = "Salam! Saytda bu məhsulu gördüm: " + cur.name + ".";
-  if (selColor) msg += "\nRəng: " + selColor;
-  if (selSize) msg += "\nÖlçü: " + selSize;
-  msg += isUSA(cur) ? "\nAmerikadan sifariş etmək istəyirəm. Qiyməti və çatdırılma müddəti nə qədərdir?"
-                    : "\nMövcuddurmu? Qiyməti nə qədərdir?";
+  let msg = t("hello") + L(cur, "name") + ".";
+  if (selColor) msg += "\n" + t("color") + selColor;
+  if (selSize) msg += "\n" + t("size") + selSize;
+  msg += "\n" + (isUSA(cur) ? t("wUsa2") : t("wAvail"));
   $("pd-wa").href = waLink(msg);
 }
 
 function optionGroup(container, items, onPick, withSwatch) {
   container.replaceChildren();
-  items.forEach((it, i) => {
+  items.forEach(it => {
     const label = withSwatch ? it[0] : it;
     const b = el("button", "opt");
     b.type = "button";
@@ -553,75 +653,83 @@ function openProduct(p) {
   cur = p; selColor = null; selSize = null;
   const img = $("pd-img");
   const pics = p.imgs || [p.img];
-  img.src = pics[0]; img.alt = p.name; img.className = p.contain ? "contain" : "";
+  img.src = pics[0]; img.alt = L(p, "name"); img.className = p.contain ? "contain" : "";
   const thumbs = $("pd-thumbs"); thumbs.replaceChildren();
   if (pics.length > 1) pics.forEach((src, i) => {
     const b = el("button"); b.type = "button";
-    b.setAttribute("aria-label", "Şəkil " + (i + 1));
+    b.setAttribute("aria-label", t("photo") + (i + 1));
     b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    const t = el("img"); t.src = src; t.alt = ""; b.append(t);
+    const th = el("img"); th.src = src; th.alt = ""; b.append(th);
     b.addEventListener("click", () => {
       img.src = src;
       thumbs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
     });
     thumbs.append(b);
   });
-  $("pd-tag").textContent = p.tag; $("pd-tag").className = "tag" + (p.gold ? " gold" : "");
-  $("pd-title").textContent = p.name;
-  $("pd-desc").textContent = p.desc;
+  $("pd-tag").textContent = tag(p); $("pd-tag").className = "tag" + (p.gold ? " gold" : "");
+  $("pd-title").textContent = L(p, "name");
+  $("pd-desc").textContent = L(p, "desc");
 
   const price = $("pd-price");
-  price.textContent = p.price ? "Satış: " + p.price + " AZN" : "Qiymət: WhatsApp-da soruşun";
+  price.textContent = p.price ? t("sale") + p.price + " AZN" : t("pdAsk");
   if (p.rent !== null && p.rent !== undefined)
-    price.append(el("small", "", p.rent ? "Çəkiliş üçün kirayə: " + p.rent + " AZN" : "📸 Çəkiliş üçün kirayə mümkündür"));
+    price.append(el("small", "", p.rent ? t("pdRent") + p.rent + " AZN" : t("pdRentOk")));
 
-  const colors = p.colors || [], sizes = p.sizes || [];
+  const colors = colorsOf(p), sizes = sizesOf(p);
   show("pd-colors-sec", colors.length);
   optionGroup($("pd-colors"), colors, v => { selColor = v; updateWa(); }, true);
   show("pd-sizes-sec", sizes.length);
   optionGroup($("pd-sizes"), sizes, v => { selSize = v; updateWa(); }, false);
-  // Tək rəng varsa, avtomatik seçilsin
-  if (colors.length === 1) $("pd-colors").firstChild.click();
+  if (colors.length === 1) $("pd-colors").firstChild.click();   // tək rəng avtomatik seçilir
 
-  show("pd-mat-sec", !!p.material); $("pd-mat").textContent = p.material || "";
+  const mat = L(p, "material"), care = L(p, "care"), details = L(p, "details") || [];
+  show("pd-mat-sec", !!mat); $("pd-mat").textContent = mat || "";
   const det = $("pd-det"); det.replaceChildren();
-  (p.details || []).forEach(d => det.append(el("li", "", d)));
-  show("pd-det-sec", (p.details || []).length);
-  show("pd-care-sec", !!p.care); $("pd-care").textContent = p.care || "";
+  details.forEach(d => det.append(el("li", "", d)));
+  show("pd-det-sec", details.length);
+  show("pd-care-sec", !!care); $("pd-care").textContent = care || "";
   show("pd-hint", colors.length || sizes.length);
-  $("pd-origin").textContent = isUSA(p) ? "🇺🇸 Bu məhsul sizin üçün Amerikadan sifariş olunur." : "";
+  $("pd-origin").textContent = isUSA(p) ? t("origin") : "";
 
   updateWa();
-  document.body.style.overflow = "hidden";   // arxadakı səhifə sürüşməsin
+  document.body.style.overflow = "hidden";
   pd.showModal();
   pd.querySelector(".pd-body").scrollTop = 0;
   pd.querySelector(".pd-in").scrollTop = 0;
 }
-
 $("pd-x").addEventListener("click", () => pd.close());
 pd.addEventListener("close", () => { document.body.style.overflow = ""; });
-pd.addEventListener("click", e => { if (e.target === pd) pd.close(); });   // arxa fona basanda bağlanır
+pd.addEventListener("click", e => { if (e.target === pd) pd.close(); });
 $("pd-size-link").addEventListener("click", () => pd.close());
 
-// Yuxarıdakı kateqoriya kartları: basanda kataloqda həmin bölmə açılır
-document.querySelectorAll(".perk[data-go]").forEach(a => a.addEventListener("click", e => {
-  e.preventDefault();
-  const chip = document.querySelector('.chip[data-f="' + a.dataset.go + '"]');
-  if (chip) chip.click();
-  document.getElementById("kataloq").scrollIntoView({ behavior: "smooth" });
-}));
+/* ---------- Dil seçimi (AZ / RU) ---------- */
+const i18nEls = document.querySelectorAll("[data-ru]");
+i18nEls.forEach(e => { e.dataset.az = e.innerHTML; });     // azərbaycanca orijinalı yadda saxla
 
-// Filtr
-const chips = document.querySelectorAll(".chip");
-chips.forEach(ch => ch.addEventListener("click", () => {
-  chips.forEach(c => c.setAttribute("aria-pressed", c === ch ? "true" : "false"));
-  const f = ch.dataset.f; let shown = 0;
-  grid.querySelectorAll(".card").forEach(c => {
-    const ok = f === "all" || c.dataset.cats.split(" ").includes(f);
-    c.style.display = ok ? "" : "none"; if (ok) shown++;
+function setLang(lang) {
+  LANG = lang === "ru" ? "ru" : "az";
+  document.documentElement.lang = LANG;
+  document.title = t("title");
+  i18nEls.forEach(e => { e.innerHTML = LANG === "ru" ? e.dataset.ru : e.dataset.az; });
+  document.querySelectorAll(".js-wa").forEach(a => {
+    a.href = waLink((LANG === "ru" && a.dataset.msgRu) || a.dataset.msg || "Salam!");
   });
-  document.getElementById("empty").style.display = shown ? "none" : "block";
-}));
+  document.querySelectorAll(".js-delivery").forEach(e => {
+    e.textContent = LANG === "ru" ? SETTINGS.delivery_ru : SETTINGS.delivery;
+  });
+  $("yr").textContent = new Date().getFullYear();
+  $("pd-x").setAttribute("aria-label", t("close"));
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"));
+  renderGrid();
+  if (pd.open && cur) openProduct(cur);
+  try { localStorage.setItem("kb-lang", LANG); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+// Başlanğıc dil: ?lang=ru linki → yadda saxlanmış seçim → AZ
+let startLang = new URLSearchParams(location.search).get("lang");
+if (!startLang) { try { startLang = localStorage.getItem("kb-lang"); } catch (e) {} }
+setLang(startLang || "az");
 </script>
 </body>
 </html>
