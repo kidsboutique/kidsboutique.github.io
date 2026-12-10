@@ -141,6 +141,12 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
 .pd-x{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:#fff;
   font-size:22px;line-height:1;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .pd-x:focus:not(:focus-visible){outline:none}
+.pd-thumbs{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;gap:8px;justify-content:center}
+.pd-thumbs:empty{display:none}
+.pd-thumbs button{width:58px;height:72px;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;
+  border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:.8;background:#fff}
+.pd-thumbs button img{width:100%;height:100%;object-fit:cover;position:static}
+.pd-thumbs button[aria-pressed="true"]{border-color:var(--red);opacity:1}
 .pd-body h2{font-size:30px;line-height:1.15;color:var(--red);padding-right:40px}
 .pd-desc{color:var(--muted)}
 .pd-price{font-weight:900;font-size:20px;color:var(--red)}
@@ -298,7 +304,7 @@ dialog.pd::backdrop{background:rgba(74,53,50,.55);backdrop-filter:blur(3px)}
 <dialog class="pd" id="pd" aria-labelledby="pd-title">
   <button class="pd-x" id="pd-x" aria-label="Bağla">✕</button>
   <div class="pd-in">
-    <div class="pd-ph"><img id="pd-img" alt=""><span class="tag" id="pd-tag"></span></div>
+    <div class="pd-ph"><img id="pd-img" alt=""><span class="tag" id="pd-tag"></span><div class="pd-thumbs" id="pd-thumbs"></div></div>
     <div class="pd-body">
       <div>
         <h2 class="serif" id="pd-title"></h2>
@@ -350,6 +356,38 @@ const SETTINGS = {
    care:     yuma/qulluq
    ⚠️ Ölçü və material NÜMUNƏ kimi yazılıb — öz məhsulunuza görə düzəldin. */
 const PRODUCTS = [
+  { name:"Unicorn naxışlı jogger şalvar", desc:"Orijinal babyGap — yumşaq flis, rahat biçim",
+    imgs:["img/gap-jog-1.jpg","img/gap-jog-2.jpg","img/gap-jog-3.jpg"],
+    tag:"🇺🇸 GAP", gold:true, cats:["qiz","abs"], price:"", rent:null,
+    colors:[["Krem, unicorn naxışlı","#F3ECE3"]],
+    sizes:["0–3 ay","3–6 ay","6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş","6 yaş"],
+    material:"77% pambıq, 23% təkrar emal polyester (yumşaq flis)",
+    details:["Beli rezinli — asan geyinilir","2–5 yaş ölçülərində bağcıq işləkdir","Ombada GAP loqosu","Paçaları rezinli","Eyni naxışlı zip hoodie ilə dəst kimi geyinilir"],
+    care:"Maşında yuyula bilər" },
+  { name:"Unicorn naxışlı zip hoodie", desc:"Orijinal babyGap — kapüşonlu, fermuarlı",
+    imgs:["img/gap-hood-1.jpg","img/gap-hood-2.jpg","img/gap-hood-3.jpg"],
+    tag:"🇺🇸 GAP", gold:true, cats:["qiz","abs"], price:"", rent:null,
+    colors:[["Krem, unicorn naxışlı","#F3ECE3"]],
+    sizes:["3–6 ay","6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş","6 yaş"],
+    material:"77% pambıq, 23% təkrar emal polyester (yumşaq flis)",
+    details:["Kapüşonlu, önü fermuarlı","Önündə tikmə GAP loqosu","Qol və ətək hissəsi rezinli","Düz, rahat biçim — ombadan aşağı","Eyni naxışlı jogger şalvar ilə dəst kimi geyinilir"],
+    care:"Maşında yuyula bilər" },
+  { name:"GAP NYC sweatshirt don", desc:"Orijinal babyGap — üstü sweatshirt, ətəyi çiçəkli",
+    imgs:["img/gap-dress-1.jpg","img/gap-dress-2.jpg","img/gap-dress-3.jpg"],
+    tag:"🇺🇸 GAP", gold:true, cats:["qiz","abs"], price:"", rent:null,
+    colors:[["Qırmızı / göy çiçəkli","#C8102E"]],
+    sizes:["6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş"],
+    material:"79% pambıq, 21% polyester",
+    details:["Üstü yumşaq flis sweatshirt, ətəyi hamar twill parça","Önündə “GAP NYC” ayıcıq qrafikası","Beli rezinli və büzməli","A-siluet ətək, çiçək naxışlı"],
+    care:"Maşında yuyula bilər" },
+  { name:"Disney Princess 2 hissəli dəst", desc:"Orijinal babyGap × Disney — sweatshirt və tayt",
+    imgs:["img/gap-set-1.jpg","img/gap-set-2.jpg","img/gap-set-3.jpg"],
+    tag:"🇺🇸 GAP", gold:true, cats:["qiz","abs"], price:"", rent:null,
+    colors:[["Lavanda bənövşəyi","#C9B3DD"]],
+    sizes:["6–12 ay","12–18 ay","18–24 ay","2 yaş","3 yaş","4 yaş","5 yaş","6 yaş"],
+    material:"79% pambıq, 21% polyester",
+    details:["Dəstə daxildir: sweatshirt və tayt şalvar","Önündə Disney Princess qrafikası","Sweatshirtin ətəyi büzməli (ruffle)","Şalvarın beli rezinli, ayağında ürək naxışı"],
+    care:"Maşında yuyula bilər" },
   { name:"Məxmər Yeni il donu", desc:"Papaq və krujevalı önlüklə — çəkilişin ulduzu", img:"img/mexmer-don.jpg",
     tag:"🎄 Yeni il", cats:["qiz","kiraye"], price:"", rent:"",
     colors:[["Tünd qırmızı","#8E1F2B"]], sizes:["1 yaş","2 yaş","3 yaş","4 yaş"],
@@ -416,7 +454,7 @@ PRODUCTS.forEach(p => {
 
   const ph = el("div", "ph");
   const img = el("img", p.contain ? "contain" : "");
-  img.src = p.img; img.alt = p.name; img.loading = "lazy";
+  img.src = p.imgs ? p.imgs[0] : p.img; img.alt = p.name; img.loading = "lazy";
   ph.append(img, el("span", "tag" + (p.gold ? " gold" : ""), p.tag));
 
   const body = el("div", "body");
@@ -492,7 +530,20 @@ function show(id, ok) { $(id).style.display = ok ? "" : "none"; }
 function openProduct(p) {
   cur = p; selColor = null; selSize = null;
   const img = $("pd-img");
-  img.src = p.img; img.alt = p.name; img.className = p.contain ? "contain" : "";
+  const pics = p.imgs || [p.img];
+  img.src = pics[0]; img.alt = p.name; img.className = p.contain ? "contain" : "";
+  const thumbs = $("pd-thumbs"); thumbs.replaceChildren();
+  if (pics.length > 1) pics.forEach((src, i) => {
+    const b = el("button"); b.type = "button";
+    b.setAttribute("aria-label", "Şəkil " + (i + 1));
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    const t = el("img"); t.src = src; t.alt = ""; b.append(t);
+    b.addEventListener("click", () => {
+      img.src = src;
+      thumbs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    });
+    thumbs.append(b);
+  });
   $("pd-tag").textContent = p.tag; $("pd-tag").className = "tag" + (p.gold ? " gold" : "");
   $("pd-title").textContent = p.name;
   $("pd-desc").textContent = p.desc;
