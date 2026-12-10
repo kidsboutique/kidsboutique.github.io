@@ -421,29 +421,19 @@ const PRODUCTS = [
       colors:["Светло-розовый"], material:"77% хлопок, 23% переработанный полиэстер (мягкий флис)",
       details:["Пояс на резинке — легко надевать","Шнурок работает в размерах 2–5 лет","Логотип GAP и Минни Маус на штанине","Манжеты на резинке"],
       care:"Машинная стирка" } },
-  { name:"Bordo Yeni il donu", desc:"Məxmər don, papaq və şəkərqamışı önlüklə",
-    imgs:["img/sh-bordo-milad-1.jpg","img/sh-bordo-milad-2.jpg","img/sh-bordo-milad-3.jpg"],
+  { name:"Məxmər Yeni il donu", desc:"2 rəngdə: bordo və yaşıl — papaq və şəkərqamışı önlüklə",
+    imgs:["img/sh-mexmer-2reng.jpg","img/sh-bordo-milad-1.jpg","img/sh-yasil-milad-1.jpg"],
+    colorImgs:[["img/sh-bordo-milad-1.jpg","img/sh-bordo-milad-2.jpg","img/sh-bordo-milad-3.jpg"],
+               ["img/sh-yasil-milad-1.jpg","img/sh-yasil-milad-2.jpg","img/sh-yasil-milad-3.jpg"]],
     tag:"🎄 Yeni il", cats:["qiz","kiraye","abs"], price:"", rent:"",
-    colors:[["Bordo","#7E1A2B"]],
+    colors:[["Bordo","#7E1A2B"],["Tünd yaşıl","#2F4A2A"]],
     sizes:["6–9 ay","9–12 ay","12–18 ay","18–24 ay","2–3 yaş"],
     material:"100% polyester, astarlı; krujeva və tül",
-    details:["Dəstə daxildir: don və papaq","Önlükdə şəkərqamışı naxışı, krujeva kənar","Ətəyin altında tül","Yeni il çəkilişi və bağça şənliyi üçün"],
+    details:["2 rəngdə: bordo və tünd yaşıl — rəngi seçin, şəkillər dəyişəcək","Dəstə daxildir: don və papaq","Önlükdə şəkərqamışı naxışı, krujeva kənar","Ətəyin altında tül","Çəkiliş üçün kirayə: bordo rəngdə"],
     care:"Əl ilə yuyun və ya kimyəvi təmizləməyə verin",
-    ru:{ name:"Бордовое новогоднее платье", desc:"Бархатное платье с шапочкой и фартуком-леденцом",
-      colors:["Бордовый"], material:"100% полиэстер, на подкладке; кружево и фатин",
-      details:["В комплекте: платье и шапочка","Фартук с принтом-леденцом и кружевом","Фатин под юбкой","Для новогодней фотосессии и утренника"],
-      care:"Ручная стирка или химчистка" } },
-  { name:"Yaşıl məxmər Yeni il donu", desc:"Məxmər don, papaq və şəkərqamışı önlüklə",
-    imgs:["img/sh-yasil-milad-1.jpg","img/sh-yasil-milad-2.jpg","img/sh-yasil-milad-3.jpg"],
-    tag:"🎄 Yeni il", cats:["qiz","abs"], price:"", rent:null,
-    colors:[["Tünd yaşıl","#2F4A2A"]],
-    sizes:["6–9 ay","9–12 ay","12–18 ay","18–24 ay","2–3 yaş"],
-    material:"100% polyester, astarlı; krujeva və tül",
-    details:["Dəstə daxildir: don və papaq","Önlükdə şəkərqamışı naxışı, krujeva kənar","Ətəyin altında tül","Yeni il çəkilişi və bayram üçün"],
-    care:"Əl ilə yuyun və ya kimyəvi təmizləməyə verin",
-    ru:{ name:"Зелёное бархатное новогоднее платье", desc:"Бархатное платье с шапочкой и фартуком-леденцом",
-      colors:["Тёмно-зелёный"], material:"100% полиэстер, на подкладке; кружево и фатин",
-      details:["В комплекте: платье и шапочка","Фартук с принтом-леденцом и кружевом","Фатин под юбкой","Для новогодней фотосессии и праздника"],
+    ru:{ name:"Бархатное новогоднее платье", desc:"В 2 цветах: бордовый и зелёный — с шапочкой и фартуком-леденцом",
+      colors:["Бордовый","Тёмно-зелёный"], material:"100% полиэстер, на подкладке; кружево и фатин",
+      details:["2 цвета: бордовый и тёмно-зелёный — выберите цвет, фото изменятся","В комплекте: платье и шапочка","Фартук с принтом-леденцом и кружевом","Фатин под юбкой","Прокат для фотосессии: бордовый цвет"],
       care:"Ручная стирка или химчистка" } },
   { name:"“Qırmızıpapaq” donu", desc:"Puf qollar, krujevalı yaxa və papaq — nağıl kimi",
     imgs:["img/sh-qirmizipapaq-1.jpg","img/sh-qirmizipapaq-2.jpg","img/sh-qirmizipapaq-3.jpg"],
@@ -667,7 +657,7 @@ function updateWa() {
 
 function optionGroup(container, items, onPick, withSwatch) {
   container.replaceChildren();
-  items.forEach(it => {
+  items.forEach((it, i) => {
     const label = withSwatch ? it[0] : it;
     const b = el("button", "opt");
     b.type = "button";
@@ -678,7 +668,7 @@ function optionGroup(container, items, onPick, withSwatch) {
       const on = b.getAttribute("aria-pressed") !== "true";
       container.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", "false"));
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      onPick(on ? label : null);
+      onPick(on ? label : null, i);
     });
     container.append(b);
   });
@@ -691,18 +681,22 @@ function openProduct(p) {
   const img = $("pd-img");
   const pics = p.imgs || [p.img];
   img.src = pics[0]; img.alt = L(p, "name"); img.className = p.contain ? "contain" : "";
-  const thumbs = $("pd-thumbs"); thumbs.replaceChildren();
-  if (pics.length > 1) pics.forEach((src, i) => {
-    const b = el("button"); b.type = "button";
-    b.setAttribute("aria-label", t("photo") + (i + 1));
-    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    const th = el("img"); th.src = src; th.alt = ""; b.append(th);
-    b.addEventListener("click", () => {
-      img.src = src;
-      thumbs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  const showGallery = list => {
+    img.src = list[0];
+    const thumbs = $("pd-thumbs"); thumbs.replaceChildren();
+    if (list.length > 1) list.forEach((src, i) => {
+      const b = el("button"); b.type = "button";
+      b.setAttribute("aria-label", t("photo") + (i + 1));
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      const th = el("img"); th.src = src; th.alt = ""; b.append(th);
+      b.addEventListener("click", () => {
+        img.src = src;
+        thumbs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      });
+      thumbs.append(b);
     });
-    thumbs.append(b);
-  });
+  };
+  showGallery(pics);
   $("pd-tag").textContent = tag(p); $("pd-tag").className = "tag" + (p.gold ? " gold" : "");
   $("pd-title").textContent = L(p, "name");
   $("pd-desc").textContent = L(p, "desc");
@@ -714,7 +708,10 @@ function openProduct(p) {
 
   const colors = colorsOf(p), sizes = sizesOf(p);
   show("pd-colors-sec", colors.length);
-  optionGroup($("pd-colors"), colors, v => { selColor = v; updateWa(); }, true);
+  optionGroup($("pd-colors"), colors, (v, i) => {
+    selColor = v; updateWa();
+    if (p.colorImgs) showGallery(v ? p.colorImgs[i] : pics);   // rəng seçiləndə şəkillər dəyişir
+  }, true);
   show("pd-sizes-sec", sizes.length);
   optionGroup($("pd-sizes"), sizes, v => { selSize = v; updateWa(); }, false);
   if (colors.length === 1) $("pd-colors").firstChild.click();   // tək rəng avtomatik seçilir
