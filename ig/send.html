@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Kids Boutique — şəkil ötürücü</title>
+<p id="s">Hazırlanır…</p>
+<script>
+// Köməkçi səhifə: göstərilən şəkilləri açan Instagram pəncərəsinə ötürür.
+(async () => {
+  const names = (new URLSearchParams(location.search).get("f") || "").split(",").filter(n => /^[\w.-]+\.jpg$/.test(n));
+  const files = [];
+  for (const n of names) {
+    const r = await fetch("up/" + n, { cache: "no-store" });
+    files.push({ name: n, blob: await r.blob() });
+  }
+  if (window.opener) window.opener.postMessage({ kbFiles: files }, "https://www.instagram.com");
+  document.getElementById("s").textContent = "Göndərildi: " + files.length + " şəkil. Bu pəncərəni bağlaya bilərsiniz.";
+})();
+</script>
